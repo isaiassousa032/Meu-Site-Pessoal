@@ -7,7 +7,9 @@
     function setAnimationsVisible(visible) {
         animationsVisible = visible;
         images.forEach(img => {
-            const message = img.parentElement.querySelector('[data-preview-message]');
+            const container = img.parentElement;
+            const message = container.querySelector('[data-preview-message]');
+            const poster = container.querySelector('[data-preview-poster]');
             if (visible) {
                 img.src = img.dataset.src;
             } else {
@@ -15,7 +17,18 @@
                 img.removeAttribute('src');
             }
             img.hidden = !visible;
-            message.hidden = visible;
+            if (poster) {
+                // Keep static cover visible while GIF loads and when animations are off.
+                poster.hidden = false;
+                if (visible) {
+                    poster.setAttribute('aria-hidden', 'true');
+                } else {
+                    poster.removeAttribute('aria-hidden');
+                }
+                if (message) message.hidden = true;
+            } else if (message) {
+                message.hidden = visible;
+            }
         });
         buttons.forEach(button => {
             button.hidden = false;
@@ -28,9 +41,19 @@
         img.addEventListener('error', () => {
             if (!animationsVisible) return;
             img.hidden = true;
-            const message = img.parentElement.querySelector('[data-preview-message]');
-            message.textContent = 'Não foi possível carregar a prévia. Você pode abrir o relatório no Power BI.';
-            message.hidden = false;
+            const container = img.parentElement;
+            const poster = container.querySelector('[data-preview-poster]');
+            const message = container.querySelector('[data-preview-message]');
+            if (poster) {
+                poster.hidden = false;
+                poster.removeAttribute('aria-hidden');
+                if (message) message.hidden = true;
+                return;
+            }
+            if (message) {
+                message.textContent = 'Não foi possível carregar a prévia. Você pode abrir o relatório no Power BI.';
+                message.hidden = false;
+            }
         });
     });
     buttons.forEach(button => {

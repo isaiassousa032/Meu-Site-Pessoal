@@ -107,7 +107,7 @@
 
                 <div class="mt-10 flex flex-wrap gap-x-10 gap-y-5 text-sm">
                     <div>
-                        <span class="block text-2xl font-headline font-bold text-foreground">03</span>
+                        <span class="block text-2xl font-headline font-bold text-foreground">05</span>
                         <span class="text-muted uppercase tracking-[0.16em]">Projetos em destaque</span>
                     </div>
                     <div>
@@ -134,14 +134,56 @@
 
                 <div class="grid md:grid-cols-2 gap-6 items-stretch">
 
-                    <!-- Projeto 1: Olist -->
+                    <!-- Projeto 1: Olist V2 -->
                     <article class="group flex flex-col overflow-hidden rounded-2xl bg-surface border border-border hover:border-secondary/60 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
-                        <a href="olist/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Projeto Olist">
-                            <img src="../assets/Projeto_Olist2.png" alt="Prévia do dashboard do Projeto Olist" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <a href="olist-v2/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Projeto Olist V2 — Analytics Engineering">
+                            <img src="../assets/olist-v2/capa-dashboard.png" alt="Prévia do dashboard Visão Executiva do Projeto Olist V2" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f0d]/75 via-transparent to-transparent"></div>
                             <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
                                 <span class="h-2 w-2 rounded-full bg-secondary"></span>
-                                01 · E-commerce
+                                01 · Analytics Engineering
+                            </span>
+                        </a>
+
+                        <div class="flex flex-1 flex-col p-7">
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">Snowflake</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">dbt</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">SQL</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">Power BI</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">DAX</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">PBIP/PBIR/TMDL</span>
+                                <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">Python</span>
+                            </div>
+                            <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Projeto Olist V2</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-6">Pipeline de Analytics Engineering no Snowflake com dbt em camadas, validação em Python e dashboard Power BI versionado (3 páginas e 35 medidas DAX).</p>
+
+                            <div class="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-border">
+                                <div>
+                                    <span class="block text-lg font-headline font-bold text-foreground">8 marts</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">4 fatos · 4 dimensões</span>
+                                </div>
+                                <div>
+                                    <span class="block text-lg font-headline font-bold text-foreground">56 testes</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-muted">dbt aprovados</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-7 flex flex-wrap items-center gap-3">
+                                <a href="olist-v2/" class="inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2.5 text-sm font-bold text-[#111413] hover:brightness-110 transition-all">Ver projeto <span class="material-symbols-outlined text-[18px]">arrow_outward</span></a>
+                                <a href="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-elevated px-4 py-2.5 text-sm font-bold text-foreground border border-border hover:border-secondary hover:text-secondary transition-all">Dashboard <span class="material-symbols-outlined text-[18px]">bar_chart</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 2: Olist V1 -->
+                    <article class="group flex flex-col overflow-hidden rounded-2xl bg-surface border border-border hover:border-secondary/60 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+                        <a href="olist/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Projeto Olist V1 — Análise de Dados">
+                            <img src="../assets/Projeto_Olist2.png" alt="Prévia do dashboard do Projeto Olist V1" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f0d]/75 via-transparent to-transparent"></div>
+                            <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
+                                <span class="h-2 w-2 rounded-full bg-secondary"></span>
+                                02 · Análise de Dados
                             </span>
                         </a>
 
@@ -151,10 +193,10 @@
                                 <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">PostgreSQL</span>
                                 <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">DAX</span>
                             </div>
-                            <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Projeto Olist</h3>
-                            <p class="text-sm text-muted leading-relaxed">Solução analítica end-to-end para acompanhar pedidos, faturamento, logística e satisfação de clientes em um marketplace.</p>
+                            <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Projeto Olist V1</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-6">Solução analítica end-to-end para acompanhar pedidos, faturamento, logística e satisfação de clientes em um marketplace.</p>
 
-                            <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
+                            <div class="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-border">
                                 <div>
                                     <span class="block text-lg font-headline font-bold text-foreground">99 mil</span>
                                     <span class="text-[10px] uppercase tracking-wider text-muted">Pedidos</span>
@@ -172,14 +214,14 @@
                         </div>
                     </article>
 
-                    <!-- Projeto 2: Airbnb -->
+                    <!-- Projeto 3: Airbnb -->
                     <article class="group flex flex-col overflow-hidden rounded-2xl bg-surface border border-border hover:border-secondary/60 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
                         <a href="airbnb/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Projeto Airbnb">
                             <img src="../assets/airbnb/visao-geral.png" alt="Prévia do dashboard do Projeto Airbnb" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f0d]/75 via-transparent to-transparent"></div>
                             <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
                                 <span class="h-2 w-2 rounded-full bg-secondary"></span>
-                                02 · Mercado de hospedagens
+                                03 · Mercado de hospedagens
                             </span>
                         </a>
 
@@ -190,9 +232,9 @@
                                 <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">Python</span>
                             </div>
                             <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Projeto Airbnb</h3>
-                            <p class="text-sm text-muted leading-relaxed">Pipeline analítico com dados públicos do Inside Airbnb para compreender preços, oferta e desempenho dos anúncios em São Paulo.</p>
+                            <p class="text-sm text-muted leading-relaxed mb-6">Pipeline analítico com dados públicos do Inside Airbnb para compreender preços, oferta e desempenho dos anúncios em São Paulo.</p>
 
-                            <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
+                            <div class="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-border">
                                 <div>
                                     <span class="block text-lg font-headline font-bold text-foreground">42.354</span>
                                     <span class="text-[10px] uppercase tracking-wider text-muted">Anúncios</span>
@@ -210,14 +252,14 @@
                         </div>
                     </article>
 
-                    <!-- Projeto 3: RH -->
+                    <!-- Projeto 4: RH -->
                     <article class="group flex flex-col overflow-hidden rounded-2xl bg-surface border border-border hover:border-secondary/60 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
                         <a href="rh/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Projeto RH">
                             <img src="../assets/Dashboard_RH.png" alt="Prévia do dashboard de Recursos Humanos" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f0d]/75 via-transparent to-transparent"></div>
                             <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
                                 <span class="h-2 w-2 rounded-full bg-secondary"></span>
-                                03 · People Analytics
+                                04 · People Analytics
                             </span>
                         </a>
 
@@ -228,9 +270,9 @@
                                 <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">Pandas</span>
                             </div>
                             <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Projeto RH</h3>
-                            <p class="text-sm text-muted leading-relaxed">People Analytics para acompanhar headcount, folha salarial, turnover e o perfil demográfico da força de trabalho.</p>
+                            <p class="text-sm text-muted leading-relaxed mb-6">People Analytics para acompanhar headcount, folha salarial, turnover e o perfil demográfico da força de trabalho.</p>
 
-                            <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
+                            <div class="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-border">
                                 <div>
                                     <span class="block text-lg font-headline font-bold text-foreground">849</span>
                                     <span class="text-[10px] uppercase tracking-wider text-muted">Ativos</span>
@@ -248,14 +290,14 @@
                         </div>
                     </article>
 
-                    <!-- Projeto 4: Ecommerce -->
+                    <!-- Projeto 5: Ecommerce -->
                     <article class="group flex flex-col overflow-hidden rounded-2xl bg-surface border border-border hover:border-secondary/60 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
                         <a href="analise-de-vendas/" class="relative block h-56 overflow-hidden bg-elevated" aria-label="Abrir Análise Ecommerce">
                             <img src="../assets/Projeto_Xperiun.png" alt="Prévia do dashboard de Análise Ecommerce" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f0d]/75 via-transparent to-transparent"></div>
                             <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
                                 <span class="h-2 w-2 rounded-full bg-secondary"></span>
-                                04 · Performance comercial
+                                05 · Performance comercial
                             </span>
                         </a>
 
@@ -266,9 +308,9 @@
                                 <span class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2.5 py-1 bg-elevated rounded border border-border">DAX</span>
                             </div>
                             <h3 class="font-headline text-2xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">Análise Ecommerce</h3>
-                            <p class="text-sm text-muted leading-relaxed">Painel gerencial para conectar receita, custos e margem de contribuição em uma visão comercial objetiva.</p>
+                            <p class="text-sm text-muted leading-relaxed mb-6">Painel gerencial para conectar receita, custos e margem de contribuição em uma visão comercial objetiva.</p>
 
-                            <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
+                            <div class="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-border">
                                 <div>
                                     <span class="block text-lg font-headline font-bold text-foreground">R$ 3,54 mi</span>
                                     <span class="text-[10px] uppercase tracking-wider text-muted">Receita</span>

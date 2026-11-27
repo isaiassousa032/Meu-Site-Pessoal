@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Olist V2 — Analytics Engineering | Isaias Santos</title>
-    <meta name="description" content="Projeto Olist V2: Analytics Engineering com Snowflake, dbt, SQL e Power BI. Arquitetura em camadas, testes de qualidade e modelo semântico versionado." />
+    <meta name="description" content="Projeto Olist V2: Analytics Engineering com Snowflake, dbt, SQL, Python e Power BI. Arquitetura em camadas, 56 testes dbt, modelagem dimensional e modelo semântico versionado." />
 
     <link rel="icon" href="../../assets/favicon_com_fundo_removido.png" type="image/png" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -89,30 +89,31 @@
                 <div>
                     <span class="project-hero-label uppercase">Analytics Engineering · Dataset público da Olist</span>
                     <h1 class="font-headline text-foreground mb-6">Projeto Olist V2</h1>
-                    <p class="text-lg text-muted mb-8">Dos CSVs ao Power BI: uma base analítica no Snowflake, transformada, testada e documentada com dbt, com um modelo semântico versionado em Git.</p>
+                    <p class="text-lg text-muted mb-8">Dos 9 CSVs públicos ao Power BI: uma base analítica em camadas no Snowflake, transformada, testada e documentada com dbt, com modelo semântico versionado em Git.</p>
                     <div class="flex flex-wrap gap-3">
                         <a href="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-secondary text-[#111413] font-bold rounded-lg hover:brightness-110 transition-colors">Ver Dashboard</a>
-                        <a href="https://github.com/isaiassousa032/Projeto_Olist/tree/v2-analytics-engineering" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Código do pipeline no GitHub</a>
+                        <a href="https://github.com/isaiassousa032/Projeto_Olist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Ver Código no GitHub</a>
                     </div>
-                    <p class="mt-5 text-sm text-muted">Evolução da <a href="../olist/" class="text-primary underline underline-offset-4 hover:text-secondary">versão de Análise de Dados</a>, com foco na confiabilidade e na organização da camada analítica.</p>
+                    <p class="mt-5 text-sm text-muted">Evolução da <a href="../olist/" class="text-primary underline underline-offset-4 hover:text-secondary">versão de Análise de Dados (Olist V1)</a>, com foco em confiabilidade, testes automatizados e organização da camada analítica.</p>
                     <div class="mt-5"><button type="button" data-preview-toggle aria-pressed="false" aria-controls="preview-abertura preview-executiva preview-produtos preview-logistica" class="text-sm font-semibold text-primary px-4 py-2 rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors" hidden>Mostrar animações</button></div>
-                    <noscript><p class="mt-3 text-sm text-muted">Ative o JavaScript para ver as prévias animadas ou use “Ver Dashboard” para abrir o Power BI.</p></noscript>
+                    <noscript><p class="mt-3 text-sm text-muted">Exibindo a capa estática sem JavaScript. Ative o JavaScript para ver as prévias animadas ou use “Ver Dashboard” para abrir o Power BI.</p></noscript>
                 </div>
                 <figure class="overflow-hidden border border-border rounded-lg">
                     <div id="preview-abertura" class="dashboard-preview bg-elevated">
-                        <img data-dashboard-preview data-src="../../assets/olist-v2/visao-executiva.gif" alt="Prévia animada do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="eager" fetchpriority="high" class="w-full" hidden />
-                        <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
+                        <img data-preview-poster src="../../assets/olist-v2/capa-dashboard.png" alt="Capa do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="eager" fetchpriority="high" class="w-full" />
+                        <img data-dashboard-preview data-src="../../assets/olist-v2/visao-executiva.gif" alt="Prévia animada do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="eager" class="w-full" hidden />
+                        <p data-preview-message class="dashboard-preview-message text-sm text-muted" hidden>Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
                     </div>
-                    <figcaption class="text-xs text-muted border-t border-border">Prévia animada da Visão Executiva. <a href="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:text-secondary">Abrir relatório no Power BI</a></figcaption>
+                    <figcaption class="text-xs text-muted border-t border-border">Prévia da Visão Executiva. <a href="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:text-secondary">Abrir relatório no Power BI</a></figcaption>
                 </figure>
             </div>
         </section>
 
         <section aria-label="Resumo do projeto">
             <div class="grid sm:grid-cols-3 gap-6">
-                <div><span class="text-xs uppercase tracking-wider text-muted">Fonte pública</span><p class="mt-2 font-headline text-xl font-bold">9 arquivos CSV</p></div>
-                <div><span class="text-xs uppercase tracking-wider text-muted">Camada analítica</span><p class="mt-2 font-headline text-xl font-bold">8 marts no Snowflake</p></div>
-                <div><span class="text-xs uppercase tracking-wider text-muted">Entrega</span><p class="mt-2 font-headline text-xl font-bold">3 páginas no Power BI</p></div>
+                <div><span class="text-xs uppercase tracking-wider text-muted">Fonte pública</span><p class="mt-2 font-headline text-xl font-bold">9 CSVs · 99.441 pedidos</p></div>
+                <div><span class="text-xs uppercase tracking-wider text-muted">Camada analítica</span><p class="mt-2 font-headline text-xl font-bold">8 marts · 56 testes dbt</p></div>
+                <div><span class="text-xs uppercase tracking-wider text-muted">Entrega</span><p class="mt-2 font-headline text-xl font-bold">3 páginas · 35 medidas DAX</p></div>
             </div>
         </section>
 
@@ -120,14 +121,14 @@
             <div class="grid lg:grid-cols-2 gap-10">
                 <div>
                     <h2 class="font-headline mb-5">Uma base confiável para analisar o marketplace</h2>
-                    <p class="text-muted">O projeto transforma o Brazilian E-Commerce Public Dataset by Olist em dados organizados para acompanhar pedidos, produtos, vendedores, logística e satisfação dos clientes.</p>
+                    <p class="text-muted">O projeto transforma o Brazilian E-Commerce Public Dataset by Olist (compras entre 04/09/2016 e 17/10/2018) em uma camada analítica testada e documentada para acompanhar pedidos, produtos, vendedores, logística e satisfação dos clientes.</p>
                     <p class="mt-4 text-muted">O cenário utiliza dados públicos históricos para fins de portfólio; não representa uma prestação de serviço à Olist.</p>
                     <div class="mt-5"><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline underline-offset-4 hover:text-secondary">Conhecer a fonte dos dados</a></div>
                 </div>
                 <div class="project-panel">
                     <h3 class="font-headline mb-4">O problema que orientou a solução</h3>
-                    <p class="text-muted">Itens, pagamentos e avaliações têm grãos diferentes. Uni-los diretamente por pedido pode multiplicar linhas e inflar os indicadores.</p>
-                    <p class="mt-4 text-muted">A V2 separa esses processos em fatos e dimensões e explicita as regras de qualidade. Ao combinar medidas por pedido, cada fato de detalhe deve ser agregado antes da união.</p>
+                    <p class="text-muted">Itens, pagamentos e avaliações operam em grãos diferentes. Em uma simulação documentada no projeto, unir esses detalhes diretamente por <code>order_id</code> sem agregação prévia expandiu 112.650 linhas de itens para 118.310, inflando o total de pagamentos de R$ 16,01 mi para R$ 20,42 mi (e o valor dos itens de R$ 13,59 mi para R$ 14,27 mi).</p>
+                    <p class="mt-4 text-muted">A V2 separa esses processos em fatos e dimensões independentes e explicita as regras de qualidade. Ao combinar medidas por pedido, cada fato de detalhe deve ser agregado antes da união.</p>
                 </div>
             </div>
         </section>
@@ -135,55 +136,64 @@
         <section id="tecnologias">
             <div>
                 <h2 class="font-headline mb-6">Tecnologias utilizadas</h2>
-                <ul class="flex flex-wrap gap-2" aria-label="Tecnologias utilizadas">
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">Snowflake</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">dbt</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">SQL</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">Power BI</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">DAX</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">PBIP / PBIR / TMDL</li>
-                    <li class="text-sm text-muted px-3 py-1.5 bg-elevated rounded border border-border">Git / GitHub</li>
-                </ul>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">Snowflake</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">dbt</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">SQL</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">Power BI</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">DAX</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">PBIP / PBIR / TMDL</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">Python</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">DrawDB</span>
+                    <span class="px-4 py-2 rounded-full bg-elevated border border-border text-primary font-bold">Git / GitHub</span>
+                </div>
             </div>
         </section>
 
         <section id="arquitetura">
             <div>
                 <h2 class="font-headline mb-6">Arquitetura em camadas</h2>
-                <p class="text-muted mb-8">Os CSVs são carregados em um stage interno do Snowflake. O dbt organiza as transformações até os marts consumidos pelo Power BI.</p>
+                <p class="text-muted mb-8">Os 9 CSVs públicos são carregados em um stage interno do Snowflake via <code>COPY INTO</code>. O dbt organiza as transformações em camadas até os marts consumidos pelo Power BI.</p>
                 <div class="grid gap-6">
-                    <article class="project-panel"><span class="text-secondary">01</span><h3 class="font-headline mb-2">RAW</h3><p class="text-sm text-muted">9 tabelas preservam a estrutura dos arquivos de origem.</p></article>
-                    <article class="project-panel"><span class="text-secondary">02</span><h3 class="font-headline mb-2">Staging</h3><p class="text-sm text-muted">9 views dbt para limpeza, tipagem e padronização dos campos.</p></article>
-                    <article class="project-panel"><span class="text-secondary">03</span><h3 class="font-headline mb-2">Intermediate</h3><p class="text-sm text-muted">Uma view concentra transformações intermediárias de clientes.</p></article>
-                    <article class="project-panel"><span class="text-secondary">04</span><h3 class="font-headline mb-2">Marts</h3><p class="text-sm text-muted">4 dimensões e 4 fatos materializados como tabelas.</p></article>
-                    <article class="project-panel"><span class="text-secondary">05</span><h3 class="font-headline mb-2">Power BI</h3><p class="text-sm text-muted">Modelo Import e relatório versionados em PBIP, PBIR e TMDL.</p></article>
+                    <article class="project-panel"><span class="text-secondary">01</span><h3 class="font-headline mb-2">RAW</h3><p class="text-sm text-muted">9 tabelas preservam a estrutura dos arquivos de origem no schema <code>OLIST.RAW</code>.</p></article>
+                    <article class="project-panel"><span class="text-secondary">02</span><h3 class="font-headline mb-2">Staging</h3><p class="text-sm text-muted">9 views dbt para limpeza, tipagem, correção de colunas e padronização dos campos.</p></article>
+                    <article class="project-panel"><span class="text-secondary">03</span><h3 class="font-headline mb-2">Intermediate</h3><p class="text-sm text-muted">1 view dbt (<code>int_olist_customers</code>) concentra projeções intermediárias de clientes.</p></article>
+                    <article class="project-panel"><span class="text-secondary">04</span><h3 class="font-headline mb-2">Marts</h3><p class="text-sm text-muted">4 dimensões e 4 fatos materializados como tabelas no schema <code>OLIST.MARTS</code>.</p></article>
+                    <article class="project-panel"><span class="text-secondary">05</span><h3 class="font-headline mb-2">Power BI</h3><p class="text-sm text-muted">Modelo Import versionado em PBIP, PBIR e TMDL, com reconciliação em DAX e Python.</p></article>
                 </div>
-                <figure class="mt-8 overflow-hidden border border-border rounded-lg">
-                    <a href="../../assets/olist-v2/arquitetura.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir diagrama da arquitetura Olist V2 em tamanho original"><img src="../../assets/olist-v2/arquitetura.png" alt="Arquitetura Olist V2: RAW, staging, intermediate e marts no Snowflake, transformados com dbt e consumidos pelo Power BI" width="5173" height="1977" class="w-full" loading="lazy" /></a>
+                <figure class="mt-8 border border-border rounded-lg">
+                    <a href="../../assets/olist-v2/arquitetura.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir diagrama da arquitetura Olist V2 em tamanho original" class="block overflow-hidden rounded-t-lg"><img src="../../assets/olist-v2/arquitetura.png" alt="Arquitetura Olist V2: RAW, staging, intermediate e marts no Snowflake, transformados com dbt e consumidos pelo Power BI" width="5173" height="1977" class="w-full" loading="lazy" /></a>
                     <figcaption class="text-xs text-muted border-t border-border">Diagrama da arquitetura documentada no projeto. Selecione a imagem para ampliar.</figcaption>
                 </figure>
             </div>
         </section>
 
         <section id="etl-modelagem">
-            <div class="grid lg:grid-cols-2 gap-10">
-                <article class="project-panel">
-                    <h2 class="font-headline mb-5">Modelagem e qualidade dos dados</h2>
-                    <p class="text-muted mb-5">O modelo dimensional é híbrido: o cabeçalho do pedido se relaciona em 1:N com os detalhes, preservando o grão de cada fato.</p>
-                    <ul class="space-y-3 text-muted">
-                        <li><code>fct_orders</code>: uma linha por pedido.</li>
-                        <li><code>fct_order_items</code>: uma linha por item do pedido.</li>
-                        <li><code>fct_order_payments</code>: uma linha por sequência de pagamento.</li>
-                        <li><code>fct_order_reviews</code>: um registro de avaliação da origem, sem presumir unicidade de <code>review_id</code>.</li>
-                    </ul>
-                </article>
-                <article class="project-panel">
-                    <h2 class="font-headline mb-5">Testes e modelo semântico</h2>
-                    <p class="text-muted">Os testes dbt cobrem nulidade, unicidade, relacionamentos e valores aceitos. A documentação registra 56 testes aprovados na execução de 22/10/2026.</p>
-                    <p class="mt-4 text-muted">O Power BI lê os 8 marts e organiza 35 medidas DAX e 7 relacionamentos ativos. O calendário usa a data da compra; o formato PBIP permite versionar o relatório e o modelo.</p>
-                    <p class="mt-4 text-sm text-muted">Esse resultado corresponde à validação registrada, não a um monitoramento contínuo.</p>
-                    <div class="mt-5"><a href="https://github.com/isaiassousa032/Projeto_Olist/blob/v2-analytics-engineering/models/olist/marts/marts_schema.yml" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline underline-offset-4 hover:text-secondary">Consultar os testes dos marts</a></div>
-                </article>
+            <div>
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <article class="project-panel">
+                        <h2 class="font-headline mb-5">Modelagem e qualidade dos dados</h2>
+                        <p class="text-muted mb-5">O modelo dimensional no schema <code>MARTS</code> é híbrido: o cabeçalho do pedido se relaciona em 1:N com os detalhes, preservando o grão de cada fato ao lado de 4 dimensões (<code>dim_customers</code>, <code>dim_products</code>, <code>dim_sellers</code> e <code>dim_geography</code>).</p>
+                        <ul class="space-y-3 text-muted">
+                            <li><code>fct_orders</code>: uma linha por pedido (99.441 linhas).</li>
+                            <li><code>fct_order_items</code>: uma linha por item do pedido (112.650 linhas; chave lógica <code>order_item_key</code>).</li>
+                            <li><code>fct_order_payments</code>: uma linha por sequência de pagamento (103.886 linhas; chave lógica <code>order_payment_key</code>).</li>
+                            <li><code>fct_order_reviews</code>: um registro de avaliação da origem (99.224 linhas), sem presumir unicidade de <code>review_id</code>.</li>
+                            <li><code>dim_customers</code> e <code>dim_geography</code>: diferenciam <code>customer_id</code> de <code>customer_unique_id</code> (96.096 compradores únicos) e consolidam 19.015 prefixos de CEP (desconectada no Power BI).</li>
+                        </ul>
+                    </article>
+                    <article class="project-panel">
+                        <h2 class="font-headline mb-5">Testes e modelo semântico</h2>
+                        <p class="text-muted">Os 56 testes genéricos do dbt (31 em staging e 25 em marts) cobrem nulidade, unicidade, relacionamentos e valores aceitos, com 56/56 aprovados na execução registrada em 22/10/2026.</p>
+                        <p class="mt-4 text-muted">O Power BI consome os 8 marts e organiza 35 medidas DAX e 7 relacionamentos ativos (calendário pela data da compra), versionados em PBIP, PBIR e TMDL. Uma rotina reproduzível em DAX e Python (<code>conferir_resultados.py</code>) reconcilia 16 asserções sobre 796 linhas exportadas.</p>
+                        <p class="mt-4 text-sm text-muted">Esse resultado corresponde à validação registrada no snapshot documentado, não a um monitoramento contínuo.</p>
+                        <div class="mt-5"><a href="https://github.com/isaiassousa032/Projeto_Olist/blob/main/models/olist/marts/marts_schema.yml" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline underline-offset-4 hover:text-secondary">Consultar os testes dos marts</a></div>
+                    </article>
+                </div>
+                <figure class="mt-8 border border-border rounded-lg">
+                    <a href="../../assets/olist-v2/modelagem-dimensional.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir diagrama da modelagem dimensional Olist V2 em tamanho original" class="block overflow-hidden rounded-t-lg"><img src="../../assets/olist-v2/modelagem-dimensional.png" alt="Modelagem dimensional Olist V2 no DrawDB: 4 dimensões e 4 fatos no schema MARTS com 6 relacionamentos lógicos 1:N" width="3960" height="1916" class="w-full" loading="lazy" /></a>
+                    <figcaption class="text-xs text-muted border-t border-border">Diagrama da modelagem dimensional (DrawDB) com 4 dimensões e 4 fatos no schema <code>MARTS</code>. Selecione a imagem para ampliar.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -197,32 +207,33 @@
                 <div class="space-y-8">
                     <figure class="overflow-hidden border border-border rounded-lg">
                         <div id="preview-executiva" class="dashboard-preview bg-elevated">
-                        <img data-dashboard-preview data-src="../../assets/olist-v2/visao-executiva.gif" alt="Prévia animada do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="lazy" class="w-full" hidden />
-                        <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
-                    </div>
+                            <img data-preview-poster src="../../assets/olist-v2/capa-dashboard.png" alt="Capa do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="lazy" class="w-full" />
+                            <img data-dashboard-preview data-src="../../assets/olist-v2/visao-executiva.gif" alt="Prévia animada do dashboard Olist V2 — Visão Executiva" width="1104" height="622" loading="lazy" class="w-full" hidden />
+                            <p data-preview-message class="dashboard-preview-message text-sm text-muted" hidden>Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
+                        </div>
                         <figcaption class="border-t border-border">
                             <h3 class="font-headline mb-2">Visão Executiva</h3>
-                            <p class="text-sm text-muted">Volume de pedidos, valor dos itens e evolução ao longo do tempo.</p>
+                            <p class="text-sm text-muted">Volume de pedidos entregues, valor dos itens, ticket médio, cancelamentos, formas de pagamento e evolução mensal.</p>
                         </figcaption>
                     </figure>
                     <figure class="overflow-hidden border border-border rounded-lg">
                         <div id="preview-produtos" class="dashboard-preview bg-elevated">
-                        <img data-dashboard-preview data-src="../../assets/olist-v2/produtos-vendedores.gif" alt="Prévia animada do dashboard Olist V2 — Produtos e Vendedores" width="1104" height="622" loading="lazy" class="w-full" hidden />
-                        <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
-                    </div>
+                            <img data-dashboard-preview data-src="../../assets/olist-v2/produtos-vendedores.gif" alt="Prévia animada do dashboard Olist V2 — Produtos e Vendedores" width="1104" height="622" loading="lazy" class="w-full" hidden />
+                            <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
+                        </div>
                         <figcaption class="border-t border-border">
                             <h3 class="font-headline mb-2">Produtos e Vendedores</h3>
-                            <p class="text-sm text-muted">Categorias, itens comercializados e desempenho dos vendedores.</p>
+                            <p class="text-sm text-muted">Desempenho por categoria, participação no valor dos itens, ranking de vendedores e produtos mais vendidos.</p>
                         </figcaption>
                     </figure>
                     <figure class="overflow-hidden border border-border rounded-lg">
                         <div id="preview-logistica" class="dashboard-preview bg-elevated">
-                        <img data-dashboard-preview data-src="../../assets/olist-v2/logistica-satisfacao.gif" alt="Prévia animada do dashboard Olist V2 — Logística e Satisfação" width="1100" height="620" loading="lazy" class="w-full" hidden />
-                        <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
-                    </div>
+                            <img data-dashboard-preview data-src="../../assets/olist-v2/logistica-satisfacao.gif" alt="Prévia animada do dashboard Olist V2 — Logística e Satisfação" width="1100" height="620" loading="lazy" class="w-full" hidden />
+                            <p data-preview-message class="dashboard-preview-message text-sm text-muted">Prévia animada oculta. Use “Mostrar animações” ou abra o relatório no Power BI.</p>
+                        </div>
                         <figcaption class="border-t border-border">
                             <h3 class="font-headline mb-2">Logística e Satisfação</h3>
-                            <p class="text-sm text-muted">Prazos de entrega, atrasos e avaliações dos clientes.</p>
+                            <p class="text-sm text-muted">Prazos de entrega, taxa de pontualidade, distribuição das notas (1 a 5) e satisfação por UF.</p>
                         </figcaption>
                     </figure>
                 </div>
@@ -230,34 +241,52 @@
             </div>
         </section>
 
-        <section id="resultados">
-            <div class="grid lg:grid-cols-2 gap-10">
-                <div>
-                    <h2 class="font-headline mb-5">Entrega e cuidados na interpretação</h2>
-                    <p class="text-muted">A base documentada preserva 99.441 pedidos, 112.650 itens, 103.886 pagamentos e 99.224 avaliações, com fatos separados para evitar duplicações entre processos.</p>
-                    <p class="mt-4 text-muted">Valor dos itens, frete e pagamentos têm significados distintos. Esses totais não são apresentados como receita líquida sem uma regra de negócio aprovada.</p>
-                    <div class="mt-5"><a href="https://github.com/isaiassousa032/Projeto_Olist/blob/v2-analytics-engineering/docs/insights-negocio.md" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline underline-offset-4 hover:text-secondary">Consultar análises e evidências</a></div>
+        <section id="insights">
+            <div>
+                <h2 class="font-headline mb-6">Principais insights</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="project-panel">
+                        <h3 class="font-headline mb-3">Logística e satisfação</h3>
+                        <p class="text-muted">93,23% das entregas elegíveis ocorreram no prazo, com tempo médio de 12,56 dias (de 8,76 dias em SP até 24,54 dias em AL). Pedidos no prazo registraram nota média de 4,29/5 contra 2,27/5 nos atrasados (−2,02 pontos; associação observacional, não causal).</p>
+                    </article>
+                    <article class="project-panel">
+                        <h3 class="font-headline mb-3">Demanda concentrada, vendedores pulverizados</h3>
+                        <p class="text-muted">São Paulo concentra 41,98% dos pedidos (SP, RJ e MG somam 63,37%) e o Top 5 de categorias responde por 39,74% do valor dos itens, liderado por <code>beleza_saude</code> (9,26%). Já os 10 maiores vendedores representam apenas 13,15%.</p>
+                    </article>
+                    <article class="project-panel">
+                        <h3 class="font-headline mb-3">Evolução e rigor financeiro por grão</h3>
+                        <p class="text-muted">O pico ocorreu em nov/2017 (7.544 pedidos; R$ 1,01 mi em itens), com avanço de +137,26% em jan–ago/2018 frente a 2017. A modelagem mantém itens (R$ 13,59 mi), frete (R$ 2,25 mi) e pagamentos (R$ 16,01 mi) separados, sem inflação por fan-out.</p>
+                    </article>
                 </div>
-                <div class="project-panel">
-                    <h3 class="font-headline mb-4">Limitações conhecidas</h3>
-                    <ul class="list-disc pl-5 space-y-3 text-muted">
-                        <li>Dataset histórico e estático, com execução sob demanda; não há Airflow nem ingestão contínua.</li>
-                        <li>2016 e 2018 são períodos incompletos. As análises documentadas descrevem o snapshot Import, sem confirmar a atualização recente do Snowflake.</li>
-                        <li>Associação entre atraso e nota não demonstra causalidade.</li>
-                        <li>Credenciais e CSVs não são distribuídos no repositório.</li>
-                    </ul>
-                </div>
+                <div class="mt-6"><a href="https://github.com/isaiassousa032/Projeto_Olist/blob/main/docs/insights-negocio.md" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline underline-offset-4 hover:text-secondary">Consultar os 7 insights validados e suas evidências</a></div>
             </div>
         </section>
 
-        <section aria-label="Explorar o projeto">
+        <section id="resultados">
             <div>
-                <h2 class="font-headline mb-5">Explore o projeto completo</h2>
-                <p class="text-muted mb-6">Consulte os modelos SQL, os testes dbt, as decisões de modelagem e os arquivos versionáveis do Power BI.</p>
-                <div class="flex flex-wrap gap-3">
-                    <a href="https://github.com/isaiassousa032/Projeto_Olist/tree/v2-analytics-engineering" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-secondary text-[#111413] font-bold rounded-lg hover:brightness-110 transition-colors">Ver no GitHub</a>
-                    <a href="../../#projetos" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Voltar aos projetos</a>
-                    <a href="../olist/" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Conhecer a Olist V1</a>
+                <h2 class="font-headline mb-5">Entrega e cuidados na interpretação</h2>
+                <p class="text-muted text-lg">A base documentada preserva 99.441 pedidos, 112.650 itens, 103.886 pagamentos, 99.224 avaliações e 96.096 compradores únicos, com fatos separados para evitar duplicações entre processos.</p>
+                <p class="mt-4 text-muted">Valor dos itens (R$ 13,59 mi), frete (R$ 2,25 mi) e pagamentos (R$ 16,01 mi) têm significados distintos — há uma diferença documentada de R$ 165.318,88 entre pagamentos e itens + frete — e não são apresentados como receita líquida sem uma regra de negócio aprovada.</p>
+
+                <div class="mt-8 grid md:grid-cols-2 gap-8">
+                    <div class="project-panel">
+                        <h3 class="font-headline mb-4">Limitações conhecidas</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-muted">
+                            <li>Dataset histórico e estático, com execução sob demanda; não há Airflow nem ingestão contínua.</li>
+                            <li>2016 e 2018 são períodos incompletos. As análises documentadas descrevem o snapshot Import, sem confirmar a atualização recente do Snowflake.</li>
+                            <li>A associação entre atraso na entrega e nota média não demonstra causalidade.</li>
+                            <li>Credenciais e arquivos CSV de origem não são distribuídos no repositório.</li>
+                        </ul>
+                    </div>
+                    <div class="project-panel">
+                        <h3 class="font-headline mb-4">Explore o projeto</h3>
+                        <p class="text-muted mb-6">Consulte os modelos SQL, os 56 testes dbt, a reconciliação em Python, os diagramas DrawDB e os arquivos versionáveis do Power BI (PBIP / PBIR / TMDL).</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-secondary text-[#111413] font-bold rounded-lg hover:brightness-110 transition-colors">Ver Dashboard</a>
+                            <a href="https://github.com/isaiassousa032/Projeto_Olist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Ver no GitHub</a>
+                            <a href="../olist/" class="inline-flex items-center justify-center px-5 py-3 bg-elevated text-foreground font-bold rounded-lg border border-border hover:border-secondary hover:text-secondary transition-colors">Conhecer a Olist V1</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
