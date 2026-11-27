@@ -5,9 +5,42 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Isaias Santos | Analista de Dados</title>
+    <meta name="description"
+        content="Portfólio de Isaias Santos com projetos de Analytics Engineering, Análise de Dados e Business Intelligence utilizando SQL, Snowflake, dbt, Power BI e Python." />
+    <link rel="canonical" href="https://isaiassantos.works/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Isaias Santos | Analista de Dados" />
+    <meta property="og:description"
+        content="Portfólio de Isaias Santos com projetos de Analytics Engineering, Análise de Dados e Business Intelligence utilizando SQL, Snowflake, dbt, Power BI e Python." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaiassantos.works/" />
+    <meta property="og:image" content="https://isaiassantos.works/assets/olist-v2/capa-dashboard.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Isaias Santos | Analista de Dados" />
+    <meta name="twitter:description"
+        content="Portfólio de Isaias Santos com projetos de Analytics Engineering, Análise de Dados e Business Intelligence utilizando SQL, Snowflake, dbt, Power BI e Python." />
+    <meta name="twitter:image" content="https://isaiassantos.works/assets/olist-v2/capa-dashboard.png" />
 
     <!-- Favicon -->
-    <link rel="icon" href="/assets/favicon_com_fundo_removido.png" type="image/png" />
+    <link rel="icon" href="assets/favicon_com_fundo_removido.png" type="image/png" />
+
+    <!-- Prevent dark-to-light theme flash before paint -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'light' || (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +54,7 @@
         rel="stylesheet" />
 
     <!-- Material Symbols (Icons) -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@300,0,0,24"
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,GRAD,opsz,wght@0..1,0,24,300"
         rel="stylesheet" />
 
     <!-- Tailwind Config & CSS Variables for Dark/Light Theme -->
@@ -29,73 +62,49 @@
         :root {
             /* Light Mode Variables */
             --bg-color: #F0F0F0;
+            --bg-color-rgb: 240 240 240;
             --surface: #ffffff;
             --surface-elevated: #eceeec;
             --text-main: #003b36;
             --text-muted: #404847;
             --primary: #003b36;
             --secondary: #b8860b;
-            /* Darker gold for better contrast on light mode */
+            --secondary-rgb: 184 134 11;
+            --secondary-text: #855e00;
+            /* Accessible dark gold for small text on light backgrounds */
             --border: #bfc9c7;
         }
 
         .dark {
             /* Dark Mode Variables */
             --bg-color: #0a0f0d;
+            --bg-color-rgb: 10 15 13;
             --surface: #111514;
             --surface-elevated: #1a201e;
             --text-main: #e2e3e1;
             --text-muted: #9b9c9c;
             --primary: #9ed0c9;
             --secondary: #e9c349;
+            --secondary-rgb: 233 195 73;
+            --secondary-text: #e9c349;
             --border: #2a3230;
         }
 
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-
-        /* Cards auto-height, including the original RH and sales cards. */
-        .projects-grid > div {
-            min-width: 0;
-            height: auto;
-        }
-        .projects-grid > div > div:first-child {
-            flex-shrink: 0;
-        }
         @media (min-width: 768px) {
-            /* Share content rows so paired cards and approach sections align. */
-            .projects-grid > article {
+            /* Share content rows so paired accordion cards align without affecting non-accordion cards. */
+            .projects-grid > article:has(.project-approach) {
                 display: grid;
                 grid-row: span 5;
                 grid-template-rows: subgrid;
                 row-gap: 0;
             }
-            .projects-grid > article > div:last-child {
+            .projects-grid > article:has(.project-approach) > div:last-child {
                 display: grid;
                 grid-row: span 4;
                 grid-template-rows: subgrid;
                 row-gap: 0;
             }
         }
-        #projetos a:focus-visible,
-        #projetos button:focus-visible,
-        #projetos summary:focus-visible {
-            outline: 2px solid var(--secondary);
-            outline-offset: 4px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #projetos *, #projetos *::before, #projetos *::after {
-                transition: none;
-            }
-        }
-
 
         .project-approach-toggle {
             display: flex;
@@ -118,10 +127,11 @@
         }
         .project-toggle-icon { flex-shrink: 0; transition: transform .2s ease; }
         .project-approach[open] > summary .project-toggle-icon { transform: rotate(180deg); }
-        .project-approach-toggle:hover .project-toggle-icon { color: var(--secondary); }
+        .project-approach-toggle:hover .project-toggle-icon { color: var(--secondary-text); }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
         }
     </style>
 
@@ -131,13 +141,14 @@
             theme: {
                 extend: {
                     colors: {
-                        background: "var(--bg-color)",
+                        background: "rgb(var(--bg-color-rgb) / <alpha-value>)",
                         surface: "var(--surface)",
                         elevated: "var(--surface-elevated)",
                         foreground: "var(--text-main)",
                         muted: "var(--text-muted)",
                         primary: "var(--primary)",
-                        secondary: "var(--secondary)",
+                        secondary: "rgb(var(--secondary-rgb) / <alpha-value>)",
+                        "secondary-text": "var(--secondary-text)",
                         border: "var(--border)",
                     },
                     fontFamily: {
@@ -163,82 +174,90 @@
 <body
     class="home-page bg-background text-foreground font-body transition-colors duration-300 selection:bg-secondary selection:text-[#111413] overflow-x-hidden">
 
+    <a href="#conteudo"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-secondary focus:text-[#111413] focus:font-bold focus:shadow-lg">
+        Pular para o conteúdo
+    </a>
+
     <!-- Navbar -->
     <header
-        class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-5 bg-background/80 backdrop-blur-md border-b border-border transition-colors duration-300">
+        class="fixed top-0 w-full z-50 flex justify-between items-center gap-4 px-6 md:px-8 lg:px-12 py-5 bg-background/80 backdrop-blur-md border-b border-border transition-colors duration-300">
         <a href="#"
-            class="text-xl font-extrabold text-foreground tracking-widest font-headline uppercase hover:opacity-80 transition-opacity">
-            Isaias<span class="text-secondary"> Santos</span>
+            class="text-xl font-extrabold text-foreground tracking-widest font-headline uppercase hover:opacity-80 transition-opacity whitespace-nowrap shrink-0">
+            Isaias<span class="text-secondary-text"> Santos</span>
         </a>
 
-        <div class="flex items-center gap-6">
+        <div class="flex items-center gap-5 lg:gap-6">
             <!-- Theme Toggle Button -->
-            <button id="theme-toggle" class="text-foreground hover:text-secondary transition-colors"
-                title="Alternar Modo Escuro/Claro">
-                <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+            <button id="theme-toggle" type="button" class="text-foreground hover:text-secondary-text transition-colors"
+                title="Alternar modo escuro/claro" aria-label="Alternar modo escuro/claro">
+                <span aria-hidden="true" class="material-symbols-outlined" id="theme-icon">light_mode</span>
             </button>
 
             <!-- Mobile Menu Toggle Button -->
-            <button id="menu-toggle" class="text-foreground hover:text-secondary transition-colors md:hidden">
-                <span class="material-symbols-outlined text-3xl">menu</span>
+            <button id="menu-toggle" type="button" class="text-foreground hover:text-secondary-text transition-colors md:hidden"
+                aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+                <span aria-hidden="true" class="material-symbols-outlined text-3xl">menu</span>
             </button>
 
             <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8">
+            <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6 lg:gap-8">
                 <a href="#sobre"
-                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary transition-colors">Sobre</a>
+                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary-text transition-colors">Sobre</a>
                 <a href="#projetos"
-                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary transition-colors">Projetos</a>
+                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary-text transition-colors">Projetos</a>
                 <a href="#formacao"
-                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary transition-colors">Formação</a>
+                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary-text transition-colors">Formação</a>
                 <a href="#contato"
-                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary transition-colors">Contato</a>
+                    class="text-sm font-bold tracking-widest uppercase text-muted hover:text-secondary-text transition-colors">Contato</a>
 
                 <!-- Ícone de Download do Currículo (Desktop) -->
                 <a href="curriculo_isaias_santos.pdf" download target="_blank" rel="noopener noreferrer"
-                    class="text-muted hover:text-secondary transition-colors flex items-center"
-                    title="Baixar Currículo">
-                    <span class="material-symbols-outlined text-[22px]">download</span>
+                    class="text-muted hover:text-secondary-text transition-colors flex items-center"
+                    title="Baixar Currículo" aria-label="Baixar Currículo em PDF">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[22px]">download</span>
                 </a>
             </nav>
         </div>
     </header>
 
     <!-- Mobile Drawer Menu (Hidden by default) -->
-    <div id="mobile-menu"
+    <div id="mobile-menu" aria-hidden="true" inert
         class="fixed inset-0 z-[60] flex flex-col p-12 bg-background/95 backdrop-blur-xl translate-x-full transition-transform duration-300 md:hidden">
         <div class="flex justify-between items-start mb-12">
-            <span class="text-secondary font-headline font-bold text-xl uppercase tracking-widest">Menu</span>
-            <button id="close-menu" class="text-foreground hover:text-secondary">
-                <span class="material-symbols-outlined text-3xl">close</span>
+            <span class="text-secondary-text font-headline font-bold text-xl uppercase tracking-widest">Menu</span>
+            <button id="close-menu" type="button" class="text-foreground hover:text-secondary-text"
+                aria-label="Fechar menu de navegação">
+                <span aria-hidden="true" class="material-symbols-outlined text-3xl">close</span>
             </button>
         </div>
-        <nav class="space-y-6 flex flex-col">
+        <nav aria-label="Menu mobile" class="space-y-6 flex flex-col">
             <a href="#sobre"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Quem
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Quem
                 sou eu</a>
             <a href="#projetos"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Projetos</a>
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Projetos</a>
             <a href="#formacao"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Formação
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Formação
                 Acadêmica</a>
             <a href="#certificacoes"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Certificações</a>
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Certificações</a>
             <a href="#cursos"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Cursos</a>
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Cursos</a>
             <a href="#idiomas"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Idiomas</a>
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Idiomas</a>
             <a href="#contato"
-                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary transition-colors">Contatos</a>
+                class="mobile-link font-headline text-3xl tracking-tight text-foreground hover:text-secondary-text transition-colors">Contatos</a>
 
             <!-- Botão de Download do Currículo (Mobile) -->
             <a href="curriculo_isaias_santos.pdf" download target="_blank" rel="noopener noreferrer"
-                class="mobile-link font-headline text-3xl tracking-tight text-secondary hover:text-primary transition-colors flex items-center gap-3 mt-4">
-                <span class="material-symbols-outlined text-4xl">download</span> Baixar Currículo
+                class="mobile-link font-headline text-3xl tracking-tight text-secondary-text hover:text-primary transition-colors flex items-center gap-3 mt-4">
+                <span aria-hidden="true" class="material-symbols-outlined text-4xl">download</span> Baixar Currículo
             </a>
         </nav>
     </div>
 
+    <main id="conteudo">
     <!-- Abertura profissional -->
     <section id="inicio" class="relative overflow-hidden pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-12 lg:px-24 bg-surface border-b border-border">
         <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-secondary/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -249,10 +268,10 @@
 
                 <div class="flex flex-wrap gap-4">
                     <a href="#projetos" class="inline-flex items-center gap-2 bg-secondary text-[#111413] px-7 py-3.5 font-bold tracking-tight rounded-lg hover:brightness-110 transition-all">
-                        Ver projetos <span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+                        Ver projetos <span aria-hidden="true" class="material-symbols-outlined text-[20px]">arrow_downward</span>
                     </a>
-                    <a href="curriculo_isaias_santos.pdf" download target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-border bg-surface-elevated text-foreground px-7 py-3.5 font-bold tracking-tight rounded-lg hover:border-secondary hover:text-secondary transition-all">
-                        Baixar currículo <span class="material-symbols-outlined text-[20px]">download</span>
+                    <a href="curriculo_isaias_santos.pdf" download target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-border bg-elevated text-foreground px-7 py-3.5 font-bold tracking-tight rounded-lg hover:border-secondary hover:text-secondary-text transition-all">
+                        Baixar currículo <span aria-hidden="true" class="material-symbols-outlined text-[20px]">download</span>
                     </a>
                 </div>
 
@@ -261,8 +280,8 @@
             </div>
 
             <div class="lg:col-span-5 relative flex justify-center lg:justify-end items-center">
-                <div class="home-portrait w-full max-w-[360px] aspect-square relative rounded-full overflow-hidden shadow-2xl border-4 border-surface bg-surface-elevated group">
-                    <img src="assets/foto-de-perfil-fundo-cinza2.png" alt="Foto de perfil de Isaias Santos" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                <div class="home-portrait w-full max-w-[360px] aspect-square relative rounded-full overflow-hidden shadow-2xl border-4 border-surface bg-elevated group">
+                    <img src="assets/foto-de-perfil-fundo-cinza2.png" alt="Foto de perfil de Isaias Santos" width="993" height="1028" fetchpriority="high" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                 </div>
             </div>
         </div>
@@ -272,7 +291,7 @@
     <section id="sobre" class="py-20 md:py-24 px-6 md:px-12 lg:px-24 bg-background scroll-mt-20">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-20">
             <div class="lg:col-span-4">
-                <span class="text-secondary text-sm font-bold uppercase tracking-[0.2em]">Sobre mim</span>
+                <span class="text-secondary-text text-sm font-bold uppercase tracking-[0.2em]">Sobre mim</span>
                 <h2 class="font-headline text-4xl md:text-5xl font-light text-foreground mt-3">Quem sou eu</h2>
                 <div class="h-1 w-20 bg-secondary mt-5"></div>
             </div>
@@ -293,36 +312,36 @@
             </div>
 
             <div class="technology-list">
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/sql.png" alt="SQL" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/sql.png" alt="SQL" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">SQL</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/postgresql.svg" alt="PostgreSQL" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/postgresql.svg" alt="PostgreSQL" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">PostgreSQL</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/powerbi.svg" alt="Power BI" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/powerbi.svg" alt="Power BI" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">Power BI</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/python.svg" alt="Python" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/python.svg" alt="Python" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">Python</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/microsoft-excel-2025.svg" alt="Excel" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/microsoft-excel-2025.svg" alt="Excel" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">Excel</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/git.svg" alt="Git" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/git.svg" alt="Git" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">Git</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/dbt.svg" alt="dbt" class="w-9 h-9" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/dbt.svg" alt="dbt" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">dbt</span>
                 </div>
-                <div class="technology-item flex flex-col items-center justify-center gap-2 p-3 bg-surface-elevated border border-border rounded-lg">
-                    <img src="icons/snowflake.svg" alt="Snowflake" class="w-9 h-9" />
+                <div class="technology-item group flex flex-col items-center justify-center gap-2 p-3 bg-elevated border border-border rounded-lg">
+                    <img src="icons/snowflake.svg" alt="Snowflake" width="32" height="32" loading="lazy" decoding="async" class="w-9 h-9 transition-transform duration-300 group-hover:scale-110" />
                     <span class="text-sm font-bold text-foreground">Snowflake</span>
                 </div>
             </div>
@@ -331,64 +350,42 @@
 
     <!-- Projetos -->
     <section id="projetos" class="py-24 bg-background">
-        <div class="max-w-5xl mx-auto px-6 md:px-8 mb-12">
-            <h2 class="font-headline text-5xl font-light text-foreground">Projetos</h2>
-            <div class="h-1 w-20 bg-secondary mt-4"></div>
+        <div class="max-w-5xl mx-auto px-6 md:px-8 mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+                <h2 class="font-headline text-5xl font-light text-foreground">Projetos</h2>
+                <div class="h-1 w-20 bg-secondary mt-4"></div>
+            </div>
+            <a href="projetos/"
+                class="inline-flex items-center gap-1.5 text-sm font-bold text-secondary-text hover:underline underline-offset-4 transition-colors w-fit">
+                Ver catálogo completo <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
         </div>
 
         <!-- Projetos Container -->
         <div class="projects-grid grid md:grid-cols-2 gap-6 items-stretch max-w-5xl mx-auto px-6 md:px-8">
 
-            <!-- Projeto 1 (Projeto Olist) -->
+            <!-- Projeto 1 (Projeto Olist — Destaque V2 + V1 colapsada) -->
             <article class="min-w-0 bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col">
                 <div class="h-48 shrink-0 overflow-hidden relative">
-                    <img src="assets/Projeto_Olist2.png" alt="Imagem do Projeto Olist"
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        onerror="this.src='https://images.unsplash.com/photo-1611162617474-5b21e879e113?fit=crop&w=800&q=80';" />
+                    <a href="projetos/olist-v2/" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                        aria-label="Abrir Projeto Olist V2 — Analytics Engineering">
+                        <img src="assets/olist-v2/capa-dashboard.png"
+                            alt="Prévia do dashboard Visão Executiva do Projeto Olist V2"
+                            width="1104" height="622" loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    </a>
                 </div>
                 <div class="p-6 flex-1">
                     <h3
-                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary transition-colors line-clamp-2">
-                            <a href="projetos/olist/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
-                                Projeto Olist
-                            </a>
-                        </h3>
+                        class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors line-clamp-2">
+                        <a href="projetos/olist-v2/" class="rounded-sm">
+                            Projeto Olist
+                        </a>
+                    </h3>
                     <p class="text-sm text-muted leading-relaxed">
-                            Dashboard de e-commerce com 99 mil pedidos, R$ 15,79 mi em faturamento e análises de logística e satisfação.
-                        </p>
+                        Analytics Engineering no Snowflake com dbt (8 marts e 56 testes), validação em Python e dashboard Power BI versionado sobre 99 mil pedidos.
+                    </p>
                     <details class="project-approach mt-6 pt-5 border-t border-border" open>
-                        <summary class="project-approach-toggle">
-                            <span class="project-approach-labels">
-                                <span id="olist-analysis-title" class="font-headline font-bold text-foreground">Análise de Dados</span>
-                                <span class="text-xs font-semibold text-primary px-2 py-1 rounded bg-elevated border border-border">Concluído</span>
-                            </span>
-                            <span aria-hidden="true" class="project-toggle-icon material-symbols-outlined text-muted">expand_more</span>
-                        </summary>
-                        <p class="mt-4 text-xs font-semibold text-muted">Tecnologias utilizadas</p>
-                        <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tecnologias utilizadas">
-                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Power BI</li>
-                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">PostgreSQL</li>
-                        </ul>
-                        <div class="mt-4 flex flex-wrap items-center gap-3">
-                            <button type="button" class="open-dashboard-btn inline-flex items-center gap-2 whitespace-nowrap text-sm bg-secondary text-[#111413] font-bold px-4 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
-                                data-title="Dashboard Olist"
-                                data-src="https://app.powerbi.com/view?r=eyJrIjoiZWM5YzNlNDQtZjMyZi00NDNmLThlODYtOTlmMjQ0MmJlZmY0IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9">
-                                Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
-                            </button>
-                            <a href="projetos/olist/" aria-label="Ver projeto Olist V1 — Análise de Dados"
-                                class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all">
-                                Ver projeto
-                            </a>
-                            <a href="https://github.com/isaiassousa032/Projeto_Olist/tree/v1" aria-label="Ver no GitHub — Olist V1, Análise de Dados"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all cursor-pointer">
-                                Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
-                            </a>
-                        </div>
-
-                    </details>
-                    <details class="project-approach mt-6 pt-5 border-t border-border">
                         <summary class="project-approach-toggle">
                             <span class="project-approach-labels">
                                 <span id="olist-engineering-title" class="font-headline font-bold text-foreground">Analytics Engineering</span>
@@ -396,32 +393,69 @@
                             </span>
                             <span aria-hidden="true" class="project-toggle-icon material-symbols-outlined text-muted">expand_more</span>
                         </summary>
-                        <p class="mt-3 text-sm text-muted leading-relaxed">Transformações SQL no Snowflake com dbt, testes de qualidade e documentação em camadas RAW, staging, intermediate e marts, conectadas a um modelo semântico versionado no Power BI.</p>
                         <p class="mt-4 text-xs font-semibold text-muted">Tecnologias utilizadas</p>
                         <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tecnologias utilizadas">
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Snowflake</li>
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">dbt</li>
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">SQL</li>
-                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Snowflake</li>
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Power BI</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Python</li>
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Git</li>
                         </ul>
-                        <div class="mt-4 flex flex-wrap items-center gap-3">
-                            <button type="button" class="open-dashboard-btn inline-flex items-center gap-2 whitespace-nowrap text-sm bg-secondary text-[#111413] font-bold px-4 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
+                        <div class="mt-4 grid grid-cols-2 gap-2.5">
+                            <button type="button"
+                                class="open-dashboard-btn col-span-2 inline-flex items-center justify-center gap-2 text-xs sm:text-sm bg-secondary text-[#111413] font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
                                 data-title="Dashboard Olist V2 — Analytics Engineering"
                                 data-src="https://app.powerbi.com/view?r=eyJrIjoiNjczNTQ0NGMtMjNmZC00NTAwLWFmYTQtZjliYzYxNzhiMWY5IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9"
                                 aria-label="Ver dashboard da Olist V2 — Analytics Engineering">
                                 Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
                             </button>
                             <a href="projetos/olist-v2/" aria-label="Ver projeto Olist V2 — Analytics Engineering"
-                                class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all">
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all">
                                 Ver projeto
                             </a>
-                            <a href="https://github.com/isaiassousa032/Projeto_Olist" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub — Olist V2, Analytics Engineering"
-                                class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all cursor-pointer">
+                            <a href="https://github.com/isaiassousa032/Projeto_Olist" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver no GitHub — Olist V2, Analytics Engineering"
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all cursor-pointer">
                                 Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
                             </a>
                         </div>
-
+                    </details>
+                    <details class="project-approach mt-6 pt-5 border-t border-border">
+                        <summary class="project-approach-toggle">
+                            <span class="project-approach-labels">
+                                <span id="olist-analysis-title" class="font-headline font-bold text-foreground">Análise de Dados (V1)</span>
+                                <span class="text-xs font-semibold text-primary px-2 py-1 rounded bg-elevated border border-border">Concluído</span>
+                            </span>
+                            <span aria-hidden="true" class="project-toggle-icon material-symbols-outlined text-muted">expand_more</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-muted leading-relaxed">
+                            Versão V1 focada em análise de dados: ETL com PostgreSQL e Power Query, Star Schema e dashboard com 99 mil pedidos, R$ 15,79 mi em faturamento, logística e satisfação.
+                        </p>
+                        <p class="mt-4 text-xs font-semibold text-muted">Tecnologias utilizadas</p>
+                        <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tecnologias utilizadas">
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Power BI</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">PostgreSQL</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">DAX</li>
+                        </ul>
+                        <div class="mt-4 grid grid-cols-2 gap-2.5">
+                            <button type="button"
+                                class="open-dashboard-btn col-span-2 inline-flex items-center justify-center gap-2 text-xs sm:text-sm bg-secondary text-[#111413] font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
+                                data-title="Dashboard Olist V1 — Análise de Dados"
+                                data-src="https://app.powerbi.com/view?r=eyJrIjoiZWM5YzNlNDQtZjMyZi00NDNmLThlODYtOTlmMjQ0MmJlZmY0IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9"
+                                aria-label="Ver dashboard da Olist V1 — Análise de Dados">
+                                Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
+                            </button>
+                            <a href="projetos/olist/" aria-label="Ver projeto Olist V1 — Análise de Dados"
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all">
+                                Ver projeto
+                            </a>
+                            <a href="https://github.com/isaiassousa032/Projeto_Olist/tree/v1" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver no GitHub — Olist V1, Análise de Dados"
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all cursor-pointer">
+                                Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
+                            </a>
+                        </div>
                     </details>
                 </div>
             </article>
@@ -429,13 +463,17 @@
             <!-- Projeto 2 (Projeto Airbnb) -->
             <article class="min-w-0 bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col">
                 <div class="h-48 shrink-0 overflow-hidden relative">
-                    <img src="assets/airbnb/visao-geral.png" alt="Imagem do dashboard do Projeto Airbnb"
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <a href="projetos/airbnb/" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                        aria-label="Abrir Projeto Airbnb — Análise de Dados">
+                        <img src="assets/airbnb/visao-geral.png" alt="Prévia do dashboard Visão Geral do Projeto Airbnb"
+                            width="1280" height="720" loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    </a>
                 </div>
                 <div class="p-6 flex-1">
-                    <h3 class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary transition-colors line-clamp-2">
-                            <a href="projetos/airbnb/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">Projeto Airbnb</a>
-                        </h3>
+                    <h3 class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors line-clamp-2">
+                        <a href="projetos/airbnb/" class="rounded-sm">Projeto Airbnb</a>
+                    </h3>
                     <p class="text-sm text-muted leading-relaxed">Análise de 42.354 anúncios do Airbnb em São Paulo, explorando preços, oferta, avaliações e receita estimada.</p>
                     <details class="project-approach mt-6 pt-5 border-t border-border" open>
                         <summary class="project-approach-toggle">
@@ -451,33 +489,43 @@
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">PostgreSQL</li>
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Python</li>
                         </ul>
-                        <div class="mt-4 flex flex-wrap items-center gap-3">
-                        <button type="button" class="open-dashboard-btn inline-flex items-center gap-2 text-sm bg-secondary text-[#111413] font-bold px-4 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
-                            data-title="Dashboard Airbnb"
-                            data-src="https://app.powerbi.com/view?r=eyJrIjoiYTM1MzllZjItZDY0Mi00MmJmLWJlYmYtMDAzOTA0NjU4YWViIiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9">
-                            Ver Dashboard <span class="material-symbols-outlined text-sm">bar_chart</span>
-                        </button>
-                        <a href="https://github.com/isaiassousa032/Projeto_Airbnb" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub — Airbnb, Análise de Dados" class="inline-flex items-center gap-2 text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all">
-                            Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
-                        </a>
-                    </div>
+                        <div class="mt-4 grid grid-cols-2 gap-2.5">
+                            <button type="button"
+                                class="open-dashboard-btn col-span-2 inline-flex items-center justify-center gap-2 text-xs sm:text-sm bg-secondary text-[#111413] font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
+                                data-title="Dashboard Airbnb"
+                                data-src="https://app.powerbi.com/view?r=eyJrIjoiYTM1MzllZjItZDY0Mi00MmJmLWJlYmYtMDAzOTA0NjU4YWViIiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9"
+                                aria-label="Ver dashboard do Projeto Airbnb">
+                                Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
+                            </button>
+                            <a href="projetos/airbnb/" aria-label="Ver projeto Airbnb — Análise de Dados"
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all">
+                                Ver projeto
+                            </a>
+                            <a href="https://github.com/isaiassousa032/Projeto_Airbnb" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver no GitHub — Airbnb, Análise de Dados"
+                                class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all cursor-pointer">
+                                Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
+                            </a>
+                        </div>
                     </details>
                 </div>
             </article>
 
             <!-- Projeto 3 (RH) -->
-            <div
-                class="min-w-[75vw] sm:min-w-[45vw] lg:min-w-[30%] snap-start bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col h-[400px]">
-                <div class="h-48 overflow-hidden relative">
-                    <img src="assets/Dashboard_RH.png" alt="Imagem do Projeto RH"
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?fit=crop&w=800&q=80';" />
+            <article class="min-w-0 bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col">
+                <div class="h-48 shrink-0 overflow-hidden relative">
+                    <a href="projetos/rh/" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                        aria-label="Abrir Projeto RH">
+                        <img src="assets/Dashboard_RH.png" alt="Prévia do dashboard do Projeto RH"
+                            width="5334" height="2979" loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    </a>
                 </div>
-                <div class="p-8 flex-1 flex flex-col justify-between">
+                <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
                         <h3
-                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary transition-colors line-clamp-2">
-                            <a href="projetos/rh/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors line-clamp-2">
+                            <a href="projetos/rh/" class="rounded-sm">
                                 Projeto RH
                             </a>
                         </h3>
@@ -487,36 +535,47 @@
                         <p class="mt-4 text-xs font-semibold text-muted">Tecnologias utilizadas</p>
                         <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tecnologias utilizadas">
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Power BI</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Python</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Pandas</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">DAX</li>
                         </ul>
                     </div>
-                    <div class="mt-4 flex flex-col items-start gap-3">
-                        <button type="button" class="open-dashboard-btn inline-flex items-center gap-2 text-sm bg-secondary text-[#111413] font-bold px-4 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
+                    <div class="mt-6 grid grid-cols-2 gap-2.5">
+                        <button type="button"
+                            class="open-dashboard-btn col-span-2 inline-flex items-center justify-center gap-2 text-xs sm:text-sm bg-secondary text-[#111413] font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
                             data-title="Dashboard RH"
-                            data-src="https://app.powerbi.com/view?r=eyJrIjoiZjkxYTI4MDctMjE1MC00YzA0LThiOTctYmFkMjM2YWI0YTQ3IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9">
-                            Ver Dashboard <span class="material-symbols-outlined text-sm">bar_chart</span>
+                            data-src="https://app.powerbi.com/view?r=eyJrIjoiZjkxYTI4MDctMjE1MC00YzA0LThiOTctYmFkMjM2YWI0YTQ3IiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9"
+                            aria-label="Ver dashboard do Projeto RH">
+                            Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
                         </button>
-                        <a href="https://github.com/isaiassousa032/projeto-rh" target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all cursor-pointer">
-                            Ver no GitHub <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        <a href="projetos/rh/" aria-label="Ver projeto RH"
+                            class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all">
+                            Ver projeto
+                        </a>
+                        <a href="https://github.com/isaiassousa032/projeto-rh" target="_blank" rel="noopener noreferrer"
+                            aria-label="Ver no GitHub — Projeto RH"
+                            class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all cursor-pointer">
+                            Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
                         </a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Projeto 4 (Análise de Vendas) -->
-            <div
-                class="min-w-[75vw] sm:min-w-[45vw] lg:min-w-[30%] snap-start bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col h-[400px]">
-                <div class="h-48 overflow-hidden relative">
-                    <img src="assets/Projeto_Xperiun.png" alt="Imagem do Projeto Análise de Vendas - Xperiun"
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        onerror="this.src='https://images.unsplash.com/photo-1611162617474-5b21e879e113?fit=crop&w=800&q=80';" />
+            <article class="min-w-0 bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col">
+                <div class="h-48 shrink-0 overflow-hidden relative">
+                    <a href="projetos/analise-de-vendas/" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                        aria-label="Abrir Projeto Análise de Vendas">
+                        <img src="assets/Projeto_Xperiun.png" alt="Prévia do dashboard do Projeto Análise de Vendas"
+                            width="1212" height="692" loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    </a>
                 </div>
-                <div class="p-8 flex-1 flex flex-col justify-between">
+                <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
                         <h3
-                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary transition-colors line-clamp-2">
-                            <a href="projetos/analise-de-vendas/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors line-clamp-2">
+                            <a href="projetos/analise-de-vendas/" class="rounded-sm">
                                 Projeto Análise de Vendas
                             </a>
                         </h3>
@@ -526,52 +585,30 @@
                         <p class="mt-4 text-xs font-semibold text-muted">Tecnologias utilizadas</p>
                         <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tecnologias utilizadas">
                             <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Power BI</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">Excel</li>
+                            <li class="text-[10px] font-bold text-muted px-2 py-1 bg-elevated rounded border border-border">DAX</li>
                         </ul>
                     </div>
-                    <div class="mt-4 flex flex-col items-start gap-3">
-                        <button type="button" class="open-dashboard-btn inline-flex items-center gap-2 text-sm bg-secondary text-[#111413] font-bold px-4 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
+                    <div class="mt-6 grid grid-cols-2 gap-2.5">
+                        <button type="button"
+                            class="open-dashboard-btn col-span-2 inline-flex items-center justify-center gap-2 text-xs sm:text-sm bg-secondary text-[#111413] font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all cursor-pointer"
                             data-title="Dashboard Análise de Vendas"
-                            data-src="https://app.powerbi.com/view?r=eyJrIjoiMDU3YmViODktOWJlZC00NjNjLTg3ZDMtODIyY2EyN2ZkMWMwIiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9">
-                            Ver Dashboard <span class="material-symbols-outlined text-sm">bar_chart</span>
+                            data-src="https://app.powerbi.com/view?r=eyJrIjoiMDU3YmViODktOWJlZC00NjNjLTg3ZDMtODIyY2EyN2ZkMWMwIiwidCI6IjQwNTBmNTliLTViYTItNGEwOS04NDU4LWI2MjUwOWM0Yzk3ZCJ9"
+                            aria-label="Ver dashboard do Projeto Análise de Vendas">
+                            Ver Dashboard <span aria-hidden="true" class="material-symbols-outlined text-sm">bar_chart</span>
                         </button>
-                        <a href="https://github.com/isaiassousa032/Projeto_Pratico_Analise_de_Vendas_Xperiun" target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 text-sm text-foreground font-bold px-4 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary transition-all cursor-pointer">
-                            Ver no GitHub <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        <a href="projetos/analise-de-vendas/" aria-label="Ver projeto Análise de Vendas"
+                            class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all">
+                            Ver projeto
+                        </a>
+                        <a href="https://github.com/isaiassousa032/Projeto_Pratico_Analise_de_Vendas_Xperiun" target="_blank" rel="noopener noreferrer"
+                            aria-label="Ver no GitHub — Projeto Análise de Vendas"
+                            class="min-w-0 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm md:text-xs lg:text-sm text-foreground font-bold px-2.5 sm:px-3 md:px-2.5 lg:px-3 py-2 rounded-lg bg-elevated border border-border hover:border-secondary hover:text-secondary-text transition-all cursor-pointer">
+                            Ver no GitHub <span aria-hidden="true" class="material-symbols-outlined text-sm">arrow_outward</span>
                         </a>
                     </div>
                 </div>
-            </div>
-
-            <!-- Projeto 3 (Hábitos Digitais) -->
-            <!-- <div
-                class="min-w-[75vw] sm:min-w-[45vw] lg:min-w-[30%] snap-start bg-surface rounded-xl overflow-hidden group border border-border hover:border-secondary/50 transition-all flex flex-col h-[400px]">
-                <div class="h-48 overflow-hidden relative">
-                    <img src="assets/imagem_projeto_habitos.png" alt="Imagem do Projeto Hábitos"
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        onerror="this.src='https://images.unsplash.com/photo-1611162617474-5b21e879e113?fit=crop&w=800&q=80';" />
-                </div>
-                <div class="p-8 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span
-                                class="text-[10px] uppercase font-bold tracking-tighter text-primary px-2 py-1 bg-elevated rounded border border-border">Análise
-                                de Dados</span>
-                        </div>
-                        <h3
-                            class="font-headline text-xl font-bold text-foreground mb-2 group-hover:text-secondary transition-colors line-clamp-2">
-                            Hábitos Digitais e Vício em Smarphones</h3>
-                    </div>
-                    <div class="mt-4 flex flex-col gap-3">
-                        <a href="https://github.com/isaiassousa032/habitos-digitais-e-vicio-em-smarphones-dados_sinteticos"
-                            target="_blank" rel="noopener noreferrer"
-                            class="flex items-center gap-2 text-sm text-foreground font-bold hover:text-secondary transition-colors cursor-pointer w-fit">
-                            Ver no GitHub <span class="material-symbols-outlined text-sm">arrow_outward</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            -->
+            </article>
 
         </div>
     </section>
@@ -585,7 +622,7 @@
                     Formação Acadêmica
                 </h2>
                 <div class="h-1 w-20 bg-secondary mt-4 mb-8"></div>
-                <div class="p-8 bg-surface-elevated rounded-xl border border-border border-l-4 border-l-secondary">
+                <div class="p-8 bg-elevated rounded-xl border border-border border-l-4 border-l-secondary">
                     <h3 class="font-headline text-xl font-bold text-foreground mb-2">Bacharelado em Ciência da
                         Computação</h3>
                     <p class="text-sm text-muted uppercase tracking-widest mb-4">Concluído em julho de 2026</p>
@@ -603,13 +640,13 @@
                 <div class="h-1 w-12 bg-secondary mt-4 mb-8"></div>
                 <div class="flex flex-col gap-4">
                     <div
-                        class="p-5 bg-surface-elevated rounded-xl border border-border flex flex-wrap gap-3 justify-between items-center">
+                        class="p-5 bg-elevated rounded-xl border border-border flex flex-wrap gap-3 justify-between items-center">
                         <span class="font-bold text-foreground">Português</span>
                         <span
-                            class="text-xs uppercase tracking-widest text-secondary border border-secondary/30 px-3 py-1 rounded-full">Nativo</span>
+                            class="text-xs uppercase tracking-widest text-secondary-text border border-secondary/40 px-3 py-1 rounded-full">Nativo</span>
                     </div>
                     <div
-                        class="p-5 bg-surface-elevated rounded-xl border border-border flex flex-wrap gap-3 justify-between items-center">
+                        class="p-5 bg-elevated rounded-xl border border-border flex flex-wrap gap-3 justify-between items-center">
                         <span class="font-bold text-foreground">Inglês</span>
                         <span
                             class="text-xs uppercase tracking-widest text-primary border border-border px-3 py-1 rounded-full">Técnico
@@ -632,39 +669,39 @@
             <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/e58a9e2eb55f5f3af814676600fee8c92b5110d8"
                 target="_blank" rel="noopener noreferrer"
                 class="min-w-0 flex flex-col p-6 bg-surface rounded-xl border border-border hover:border-secondary transition-colors group">
-                <span class="material-symbols-outlined text-2xl text-secondary mb-4 block"
+                <span aria-hidden="true" class="material-symbols-outlined text-2xl text-secondary mb-4 block"
                     style="font-variation-settings: 'FILL' 1;">verified</span>
                 <h3
-                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors">
                     Data Analyst in Power BI</h3>
-                <p class="text-xs text-muted uppercase tracking-widest mb-6">Datacamp</p>
+                <p class="text-xs text-muted uppercase tracking-widest mb-6">DataCamp</p>
                 <span class="text-xs font-bold text-primary flex items-center gap-1 mt-auto">Ver Credencial <span
-                        class="material-symbols-outlined text-[14px]">open_in_new</span></span>
+                        aria-hidden="true" class="material-symbols-outlined text-[14px]">open_in_new</span></span>
             </a>
             <!-- Certificação 2 -->
             <a href="https://www.credly.com/badges/0960ba07-7786-4c59-86d5-3c263af78ee6/" target="_blank" rel="noopener noreferrer"
                 class="min-w-0 flex flex-col p-6 bg-surface rounded-xl border border-border hover:border-secondary transition-colors group">
-                <span class="material-symbols-outlined text-2xl text-secondary mb-4 block"
+                <span aria-hidden="true" class="material-symbols-outlined text-2xl text-secondary mb-4 block"
                     style="font-variation-settings: 'FILL' 1;">verified</span>
                 <h3
-                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors">
                     Google Data Analytics</h3>
                 <p class="text-xs text-muted uppercase tracking-widest mb-6">Google</p>
                 <span class="text-xs font-bold text-primary flex items-center gap-1 mt-auto">Ver Credencial <span
-                        class="material-symbols-outlined text-[14px]">open_in_new</span></span>
+                        aria-hidden="true" class="material-symbols-outlined text-[14px]">open_in_new</span></span>
             </a>
 
             <!-- Certificação 3 -->
             <a href="https://www.credly.com/badges/d2ee7aea-b896-4879-88ab-bd7a5cc97767/" target="_blank" rel="noopener noreferrer"
                 class="min-w-0 flex flex-col p-6 bg-surface rounded-xl border border-border hover:border-secondary transition-colors group">
-                <span class="material-symbols-outlined text-2xl text-secondary mb-4 block"
+                <span aria-hidden="true" class="material-symbols-outlined text-2xl text-secondary mb-4 block"
                     style="font-variation-settings: 'FILL' 1;">verified</span>
                 <h3
-                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+                    class="font-headline text-lg font-bold text-foreground mb-2 group-hover:text-secondary-text transition-colors">
                     Google AI Professional</h3>
                 <p class="text-xs text-muted uppercase tracking-widest mb-6">Google</p>
                 <span class="text-xs font-bold text-primary flex items-center gap-1 mt-auto">Ver Credencial <span
-                        class="material-symbols-outlined text-[14px]">open_in_new</span></span>
+                        aria-hidden="true" class="material-symbols-outlined text-[14px]">open_in_new</span></span>
             </a>
 
         </div>
@@ -682,7 +719,7 @@
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Curso 1 -->
             <div
-                class="bg-surface-elevated rounded-xl p-6 border border-border">
+                class="bg-elevated rounded-xl p-6 border border-border">
 
                 <!-- Status de conclusão -->
                 <div class="flex items-center gap-2 mb-6">
@@ -690,33 +727,33 @@
                     <span class="text-[10px] text-muted uppercase tracking-widest font-bold">Concluído</span>
                 </div>
 
-                <span class="text-xs text-secondary mb-2 block font-semibold">Databricks Academy</span>
-                <h4 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">Academy Accreditation – Databricks
-                    Fundamentals</h4>
+                <span class="text-xs text-secondary-text mb-2 block font-semibold">Databricks Academy</span>
+                <h3 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">Academy Accreditation – Databricks
+                    Fundamentals</h3>
                 <p class="text-sm text-muted leading-relaxed">Big Data, Data Lakehouse e Cloud Computing.</p>
             </div>
 
             <!-- Curso 2 -->
             <div
-                class="bg-surface-elevated rounded-xl p-6 border border-border">
+                class="bg-elevated rounded-xl p-6 border border-border">
                 <div class="flex items-center gap-2 mb-6">
                     <span aria-hidden="true" class="h-2 w-2 rounded-full bg-secondary"></span>
                     <span class="text-[10px] text-muted uppercase tracking-widest font-bold">Concluído</span>
                 </div>
-                <span class="text-xs text-secondary mb-2 block font-semibold">Harvard University</span>
-                <h4 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">CS50</h4>
+                <span class="text-xs text-secondary-text mb-2 block font-semibold">Harvard University</span>
+                <h3 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">CS50</h3>
                 <p class="text-sm text-muted leading-relaxed">Introduction to Computer Science and Programming.</p>
             </div>
 
             <!-- Curso 3 -->
             <div
-                class="bg-surface-elevated rounded-xl p-6 border border-border">
+                class="bg-elevated rounded-xl p-6 border border-border">
                 <div class="flex items-center gap-2 mb-6">
                     <span aria-hidden="true" class="h-2 w-2 rounded-full bg-secondary"></span>
                     <span class="text-[10px] text-muted uppercase tracking-widest font-bold">Concluído</span>
                 </div>
-                <span class="text-xs text-secondary mb-2 block font-semibold">Santander Open Academy</span>
-                <h4 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">Fundamentos de IA</h4>
+                <span class="text-xs text-secondary-text mb-2 block font-semibold">Santander Open Academy</span>
+                <h3 class="font-headline font-bold text-foreground text-xl mb-3 pr-4">Fundamentos de IA</h3>
                 <p class="text-sm text-muted leading-relaxed">Inteligência Artificial, Modelos e Aplicações Práticas.
                 </p>
             </div>
@@ -740,63 +777,73 @@
             <div class="w-full lg:w-auto flex-shrink-0">
                 <a href="mailto:isaiassousa032@gmail.com"
                     class="inline-flex items-center justify-center gap-3 bg-[#111413] text-secondary px-6 py-3.5 rounded-lg font-bold text-sm hover:bg-black transition-colors w-full sm:w-auto">
-                    Enviar Email <span class="material-symbols-outlined text-[20px]">send</span>
+                    Enviar Email <span aria-hidden="true" class="material-symbols-outlined text-[20px]">send</span>
                 </a>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="w-full py-16 border-t border-border bg-background">
         <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center space-y-8">
             <div class="flex flex-wrap justify-center gap-6 md:gap-12">
                 <a href="https://www.linkedin.com/in/isaiassousadossantos/" target="_blank" rel="noopener noreferrer"
-                    class="text-muted hover:text-secondary transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">work</span> LinkedIn
+                    class="text-muted hover:text-secondary-text transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px]">work</span> LinkedIn
                 </a>
                 <a href="https://github.com/isaiassousa032" target="_blank" rel="noopener noreferrer"
-                    class="text-muted hover:text-secondary transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">code</span> GitHub
+                    class="text-muted hover:text-secondary-text transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px]">code</span> GitHub
                 </a>
                 <a href="mailto:isaiassousa032@gmail.com"
-                    class="text-muted hover:text-secondary transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">mail</span> Email
+                    class="text-muted hover:text-secondary-text transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px]">mail</span> Email
                 </a>
                 <a href="https://isaiassantos.works" target="_blank" rel="noopener noreferrer"
-                    class="text-muted hover:text-secondary transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">language</span> Site
+                    class="text-muted hover:text-secondary-text transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px]">language</span> Site
                 </a>
                 <a href="curriculo_isaias_santos.pdf" download target="_blank" rel="noopener noreferrer"
-                    class="text-muted hover:text-secondary transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">download</span> Currículo
+                    class="text-muted hover:text-secondary-text transition-colors font-body text-sm uppercase tracking-widest flex items-center gap-2">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span> Currículo
                 </a>
             </div>
-            <p class="text-muted/60 font-body text-xs uppercase tracking-widest text-center mt-8">
+            <p class="text-muted font-body text-xs uppercase tracking-widest text-center mt-8">
                 © 2026 Isaias Santos. Transformando dados em inteligência.
             </p>
         </div>
     </footer>
 
     <!-- Power BI Modal (Escondido por padrão) -->
-    <div id="powerbi-modal"
+    <div id="powerbi-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-hidden="true"
         class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-sm transition-opacity">
         <div
             class="relative w-full max-w-6xl h-[85vh] bg-surface rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden">
             <!-- Cabeçalho do Modal -->
-            <div class="flex justify-between items-center p-4 border-b border-border bg-surface-elevated">
-                <h3 class="font-headline font-bold text-foreground flex items-center gap-2">
-                    <span class="material-symbols-outlined text-secondary">bar_chart</span>
-                    <span id="modal-title-text">Dashboard</span>
+            <div class="flex justify-between items-center gap-3 p-4 border-b border-border bg-elevated">
+                <h3 class="font-headline font-bold text-foreground flex items-center gap-2 min-w-0">
+                    <span aria-hidden="true" class="material-symbols-outlined text-secondary shrink-0">bar_chart</span>
+                    <span id="modal-title-text" class="truncate">Dashboard</span>
                 </h3>
-                <button id="close-modal-btn" class="text-muted hover:text-secondary transition-colors">
-                    <span class="material-symbols-outlined text-3xl">close</span>
-                </button>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-foreground px-3 py-1.5 rounded-lg bg-surface border border-border hover:border-secondary hover:text-secondary-text transition-colors">
+                        <span class="hidden sm:inline">Abrir em nova aba</span>
+                        <span class="sm:hidden">Nova aba</span>
+                        <span aria-hidden="true" class="material-symbols-outlined text-[16px]">open_in_new</span>
+                    </a>
+                    <button id="close-modal-btn" type="button" class="text-muted hover:text-secondary-text transition-colors flex items-center"
+                        aria-label="Fechar modal do dashboard">
+                        <span aria-hidden="true" class="material-symbols-outlined text-3xl">close</span>
+                    </button>
+                </div>
             </div>
             <!-- Container do Iframe -->
             <div class="flex-1 w-full h-full bg-[#e2e2e2]">
-                <iframe id="modal-iframe" title="Dashboard Dinâmico" class="w-full h-full"
+                <iframe id="modal-iframe" title="Dashboard Dinâmico" class="w-full h-full border-0"
                     src=""
-                    frameborder="0" allowFullScreen="true">
+                    allowfullscreen>
                 </iframe>
             </div>
         </div>
@@ -809,41 +856,64 @@
         const closeBtn = document.getElementById('close-modal-btn');
         const modalTitleText = document.getElementById('modal-title-text');
         const modalIframe = document.getElementById('modal-iframe');
+        const modalExternalLink = document.getElementById('modal-external-link');
         const openBtns = document.querySelectorAll('.open-dashboard-btn');
+        let lastFocusedTrigger = null;
+
+        function closeModal() {
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (modalIframe) {
+                modalIframe.src = '';
+                modalIframe.title = 'Dashboard Dinâmico';
+            }
+            if (modalExternalLink) {
+                modalExternalLink.href = '#';
+            }
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+            lastFocusedTrigger = null;
+        }
 
         if (modal && closeBtn) {
             // Abrir modal e injetar dados dinâmicos de cada botão
             openBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    
+                    lastFocusedTrigger = btn;
+
                     // Pegar os atributos personalizados do botão que foi clicado
-                    const title = btn.getAttribute('data-title');
-                    const src = btn.getAttribute('data-src');
+                    const title = btn.getAttribute('data-title') || 'Dashboard';
+                    const src = btn.getAttribute('data-src') || '';
 
-                    // Atualizar o título e o link (src) do Iframe no Modal
+                    // Atualizar o título, link externo e src do Iframe no Modal
                     if (modalTitleText) modalTitleText.textContent = title;
-                    if (modalIframe) modalIframe.src = src;
+                    if (modalIframe) {
+                        modalIframe.title = title;
+                        modalIframe.src = src;
+                    }
+                    if (modalExternalLink) {
+                        modalExternalLink.href = src || '#';
+                    }
 
-                    // Exibir Modal
+                    // Exibir Modal e mover foco para controle de fechamento
                     modal.classList.remove('hidden');
-                    document.body.style.overflow = 'hidden'; // Impede rolagem do site no fundo
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                    closeBtn.focus();
                 });
             });
 
             // Fechar modal clicando no botão X
-            closeBtn.addEventListener('click', () => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = ''; // Retorna a rolagem
-                if (modalIframe) modalIframe.src = ''; // Limpa o iframe para interromper o carregamento do dashboard no fundo
-            });
+            closeBtn.addEventListener('click', closeModal);
 
             // Fechar modal clicando fora da caixa do dashboard
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
-                    modal.classList.add('hidden');
-                    document.body.style.overflow = '';
-                    if (modalIframe) modalIframe.src = ''; // Limpa o iframe
+                    closeModal();
                 }
             });
         }
@@ -853,25 +923,31 @@
         const themeIcon = document.getElementById('theme-icon');
         const htmlElement = document.documentElement;
 
-        // Check local storage or system preference on load
-        if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-            htmlElement.classList.remove('dark');
-            themeIcon.textContent = 'dark_mode';
-        } else {
-            htmlElement.classList.add('dark');
-            themeIcon.textContent = 'light_mode';
+        function syncThemeButton() {
+            const isDark = htmlElement.classList.contains('dark');
+            if (themeIcon) {
+                themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+            }
+            if (themeToggleBtn) {
+                const label = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
+                themeToggleBtn.setAttribute('title', label);
+                themeToggleBtn.setAttribute('aria-label', label);
+            }
         }
 
-        themeToggleBtn.addEventListener('click', () => {
-            htmlElement.classList.toggle('dark');
-            if (htmlElement.classList.contains('dark')) {
-                localStorage.setItem('theme', 'dark');
-                themeIcon.textContent = 'light_mode'; // Icon shows what to switch TO
-            } else {
-                localStorage.setItem('theme', 'light');
-                themeIcon.textContent = 'dark_mode';
-            }
-        });
+        syncThemeButton();
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+                } catch (_) {
+                    // Ignore storage restrictions
+                }
+                syncThemeButton();
+            });
+        }
 
         // Mobile Menu Toggle
         const menuToggleBtn = document.getElementById('menu-toggle');
@@ -879,25 +955,55 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
-        function toggleMenu() {
-            // translate-x-full = hidden to the right, translate-x-0 = visible
-            if (mobileMenu.classList.contains('translate-x-full')) {
+        function setMobileMenuOpen(isOpen, restoreFocus) {
+            if (!mobileMenu || !menuToggleBtn) return;
+            if (isOpen) {
                 mobileMenu.classList.remove('translate-x-full');
                 mobileMenu.classList.add('translate-x-0');
-                document.body.style.overflow = 'hidden'; // prevent scrolling
+                mobileMenu.setAttribute('aria-hidden', 'false');
+                mobileMenu.inert = false;
+                mobileMenu.removeAttribute('inert');
+                menuToggleBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+                if (closeMenuBtn) closeMenuBtn.focus();
             } else {
                 mobileMenu.classList.add('translate-x-full');
                 mobileMenu.classList.remove('translate-x-0');
-                document.body.style.overflow = '';
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                mobileMenu.inert = true;
+                mobileMenu.setAttribute('inert', '');
+                menuToggleBtn.setAttribute('aria-expanded', 'false');
+                if (!modal || modal.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
+                if (restoreFocus) {
+                    menuToggleBtn.focus();
+                }
             }
         }
 
-        menuToggleBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
+        if (menuToggleBtn && closeMenuBtn && mobileMenu) {
+            menuToggleBtn.addEventListener('click', () => {
+                const isClosed = mobileMenu.classList.contains('translate-x-full');
+                setMobileMenuOpen(isClosed, !isClosed);
+            });
 
-        // Close menu when clicking a link
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', () => setMobileMenuOpen(false, true));
+
+            // Close menu when clicking a link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => setMobileMenuOpen(false, false));
+            });
+        }
+
+        // Fechar modal ou menu mobile com a tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (modal && !modal.classList.contains('hidden')) {
+                closeModal();
+            } else if (mobileMenu && mobileMenu.classList.contains('translate-x-0')) {
+                setMobileMenuOpen(false, true);
+            }
         });
     </script>
 </body>

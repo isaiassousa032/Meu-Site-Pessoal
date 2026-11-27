@@ -1,11 +1,11 @@
 /* Shared spacing and alignment for the home page. Hero stays wider. */
-.home-page > section:not(#inicio) {
+.home-page main > section:not(#inicio) {
     padding-block: 4.5rem;
 }
-.home-page > section:not(#inicio):not(#projetos):not(#certificacoes) {
-    padding-inline: max(1.5rem, calc((100vw - 960px) / 2));
+.home-page main > section:not(#inicio):not(#projetos):not(#certificacoes) {
+    padding-inline: max(1.5rem, calc((100% - 960px) / 2));
 }
-.home-page > section:not(#inicio):not(#contato) h2 {
+.home-page main > section:not(#inicio):not(#contato) h2 {
     font-size: clamp(1.75rem, 2.8vw, 2.5rem);
     line-height: 1.2;
 }
@@ -26,7 +26,7 @@
 .home-page .technology-item > span { font-size: .8125rem; }
 .home-page .certifications-grid > * { min-width: 0; }
 .home-page .certifications-grid h3 { overflow-wrap: anywhere; }
-.home-page #cursos h4 { font-size: 1.125rem; padding-right: 0; }
+.home-page #cursos h3 { font-size: 1.125rem; padding-right: 0; }
 /* Match the gold border hover used by certification cards. */
 .home-page :is(.technology-item, #formacao > .grid > div:first-child > .border, #idiomas .flex-col > div, #cursos > .grid > div):hover {
     border-color: var(--secondary);
@@ -49,15 +49,15 @@
     .home-page .technology-item { flex-basis: calc((100% - 2.25rem) / 4); }
 }
 @media (min-width: 768px) {
-    .home-page > section:not(#inicio):not(#projetos):not(#certificacoes) {
-        padding-inline: max(2rem, calc((100vw - 960px) / 2));
+    .home-page main > section:not(#inicio):not(#projetos):not(#certificacoes) {
+        padding-inline: max(2rem, calc((100% - 960px) / 2));
     }
 }
 @media (min-width: 1024px) {
     .home-page .technology-item { flex-basis: calc((100% - 5.25rem) / 8); min-height: 96px; }
 }
 @media (max-width: 767px) {
-    .home-page > section:not(#inicio) { padding-block: 3rem; }
+    .home-page main > section:not(#inicio) { padding-block: 3rem; }
     .home-page #inicio { padding-top: 7rem; padding-bottom: 3rem; }
     .home-page #inicio > .grid { gap: 2rem; }
     .home-page .home-portrait { max-width: 220px; }
@@ -71,5 +71,9 @@
     .home-page #projetos > div:first-child { margin-bottom: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .home-page, .home-page * { scroll-behavior: auto; transition: none; animation: none; }
+    html { scroll-behavior: auto; }
+    .home-page, .home-page *, .home-page *::before, .home-page *::after {
+        transition: none;
+        animation: none;
+    }
 }
